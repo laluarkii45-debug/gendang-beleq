@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gendang Beleq — Warisan Agung Budaya Sasak Lombok</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tone.js untuk Simulasi Suara Instrumen Tradisional -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+    <!-- Font Awesome untuk Ikon Pendukung -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        sasak: {
+                            dark: '#0E0B09',
+                            surface: '#18120E',
+                            card: '#221913',
+                            wood: '#3E2718',
+                            gold: '#D4AF37',
+                            goldLight: '#F3D576',
+                            goldDark: '#997A1D',
+                            crimson: '#8B261D',
+                            cream: '#F5EFE6',
+                            muted: '#B8A99A'
+                        }
+                    },
+                    backgroundImage: {
+                        'songket-pattern': "radial-gradient(circle at 2px 2px, rgba(212, 175, 55, 0.12) 1px, transparent 0)",
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0E0B09;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3E2718;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #D4AF37;
+        }
+
+        .songket-bg {
+            background-image: 
+                linear-gradient(45deg, rgba(212, 175, 55, 0.04) 25%, transparent 25%), 
+                linear-gradient(-45deg, rgba(212, 175, 55, 0.04) 25%, transparent 25%), 
+                linear-gradient(45deg, transparent 75%, rgba(212, 175, 55, 0.04) 75%), 
+                linear-gradient(-45deg, transparent 75%, rgba(212, 175, 55, 0.04) 75%);
+            background-size: 28px 28px;
+            background-position: 0 0, 0 14px, 14px -14px, -14px 0;
+        }
+
+        .gold-gradient-text {
+            background: linear-gradient(135deg, #F3D576 0%, #D4AF37 50%, #A67C1E 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .gold-border-glow {
+            box-shadow: 0 0 25px rgba(212, 175, 55, 0.15);
+        }
+
+        @keyframes pulseBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.04); }
+        }
+
+        .animate-drum-beat {
+            animation: pulseBeat 1.2s infinite ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-sasak-dark text-sasak-cream font-sans antialiased selection:bg-sasak-gold selection:text-sasak-dark overflow-x-hidden">
+
+    <!-- ==================== NAVIGASI UTAMA ==================== -->
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-sasak-dark/80 backdrop-blur-md border-b border-sasak-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#beranda" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-br from-sasak-gold to-sasak-wood p-0.5 shadow-lg group-hover:scale-105 transition-transform">
+                        <div class="w-full h-full bg-sasak-dark rounded-[10px] flex items-center justify-center">
+                            <svg class="w-6 h-6 text-sasak-gold" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2">
+                                <ellipse cx="18" cy="8" rx="10" ry="4" fill="rgba(212,175,55,0.2)"/>
+                                <path d="M8 8v20c0 2.2 4.5 4 10 4s10-1.8 10-4V8"/>
+                                <path d="M8 13l10 14 10-14M28 13L18 27 8 13" stroke-width="1.3" stroke-opacity="0.8"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div>
+                        <span class="font-serif text-xl sm:text-2xl font-bold tracking-wide text-sasak-cream block leading-none">
+                            GENDANG <span class="text-sasak-gold">BELEQ</span>
+                        </span>
+                        <span class="text-[11px] uppercase tracking-[0.22em] text-sasak-muted block mt-1">Warisan Sasak Lombok</span>
+                    </div>
+                </a>
+
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                    <a href="#beranda" class="text-sasak-cream hover:text-sasak-gold transition-colors">Beranda</a>
+                    <a href="#sejarah" class="text-sasak-cream hover:text-sasak-gold transition-colors">Sejarah</a>
+                    <a href="#instrumen" class="text-sasak-cream hover:text-sasak-gold transition-colors">Alat Musik</a>
+                    <a href="#galeri" class="text-sasak-cream hover:text-sasak-gold transition-colors">Galeri & Video</a>
+                    <a href="#artikel" class="text-sasak-cream hover:text-sasak-gold transition-colors">Artikel Budaya</a>
+                </nav>
+
+                <div class="flex items-center space-x-3">
+                    <button onclick="playRitmeDemo()" id="headerSoundBtn" class="hidden sm:inline-flex items-center space-x-2 px-4 py-2 rounded-full bg-sasak-gold/15 border border-sasak-gold/40 text-sasak-goldLight hover:bg-sasak-gold hover:text-sasak-dark transition-all text-xs font-semibold">
+                        <i class="fas fa-drum"></i>
+                        <span>Dengar Tabuhan</span>
+                    </button>
+                    <button id="mobileMenuBtn" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-sasak-card border border-sasak-gold/25 text-sasak-gold hover:bg-sasak-wood/50 transition">
+                        <i class="fas fa-bars text-lg"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden bg-sasak-surface border-b border-sasak-gold/20 px-4 pt-3 pb-6 space-y-2">
+            <a href="#beranda" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sasak-card text-sasak-cream hover:text-sasak-gold font-medium">Beranda</a>
+            <a href="#sejarah" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sasak-card text-sasak-cream hover:text-sasak-gold font-medium">Sejarah & Lini Masa</a>
+            <a href="#instrumen" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sasak-card text-sasak-cream hover:text-sasak-gold font-medium">Ansambel Alat Musik</a>
+            <a href="#galeri" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sasak-card text-sasak-cream hover:text-sasak-gold font-medium">Galeri Foto & Video</a>
+            <a href="#artikel" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl hover:bg-sasak-card text-sasak-cream hover:text-sasak-gold font-medium">Artikel & Wawasan</a>
+            <div class="pt-2 px-4">
+                <button onclick="playRitmeDemo(); toggleMobileMenu();" class="w-full py-3 rounded-xl bg-gradient-to-r from-sasak-gold to-sasak-goldDark text-sasak-dark font-bold text-sm flex items-center justify-center space-x-2">
+                    <i class="fas fa-volume-up"></i>
+                    <span>Simulasi Tabuhan Gendang</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== 1. HERO SECTION ==================== -->
+    <section id="beranda" class="relative min-h-screen flex items-center pt-24 pb-16 overflow-hidden songket-bg">
+        <div class="absolute top-1/4 -left-24 w-96 h-96 bg-sasak-gold/10 rounded-full blur-[120px] pointer-events-none"></div>
+        <div class="absolute bottom-10 -right-24 w-[28rem] h-[28rem] bg-sasak-crimson/15 rounded-full blur-[130px] pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center space-x-2 px-4 py-1.5 rounded-full bg-sasak-card/90 border border-sasak-gold/30 text-sasak-goldLight text-xs sm:text-sm font-medium tracking-wide">
+                        <span class="w-2 h-2 rounded-full bg-sasak-gold animate-ping"></span>
+                        <span>Mahakarya Seni Pertunjukan Pulau Lombok</span>
+                    </div>
+
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold leading-[1.12] tracking-tight">
+                        Gema Agung <br>
+                        <span class="gold-gradient-text">Gendang Beleq</span> <br>
+                        Tanah Sasak
+                    </h1>
+
+                    <p class="text-sasak-muted text-base sm:text-lg lg:text-xl max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                        Menelusuri jejak sejarah, filosofi agung, dan dentuman ritmis instrumen raksasa warisan leluhur Suku Sasak Lombok—dari pengobar semangat prajurit Kerajaan Selaparang hingga simbol kemuliaan upacara adat <em class="text-sasak-cream">Nyongkolan</em>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#sejarah" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sasak-gold via-sasak-goldLight to-sasak-gold text-sasak-dark font-bold text-sm sm:text-base shadow-xl shadow-sasak-gold/20 hover:shadow-sasak-gold/40 hover:-translate-y-0.5 transition-all flex items-center justify-center space-x-2.5">
+                            <span>Jelajahi Budaya</span>
+                            <i class="fas fa-compass"></i>
+                        </a>
+                        <a href="#galeri" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-sasak-card/90 hover:bg-sasak-wood/60 text-sasak-cream border border-sasak-gold/35 font-semibold text-sm sm:text-base transition-all flex items-center justify-center space-x-2.5">
+                            <i class="fas fa-play-circle text-sasak-gold text-lg"></i>
+                            <span>Tonton Pertunjukan</span>
+                        </a>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-sasak-gold/15 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-sasak-gold">Abad XIV</p>
+                            <p class="text-xs text-sasak-muted mt-0.5">Asal-Usul Sejarah</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-sasak-gold">8+ Jenis</p>
+                            <p class="text-xs text-sasak-muted mt-0.5">Instrumen Ansambel</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl sm:text-3xl font-bold text-sasak-gold">WBTb</p>
+                            <p class="text-xs text-sasak-muted mt-0.5">Warisan Budaya Nasional</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Kolom Ilustrasi / Foto Hero -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative w-full max-w-md aspect-square rounded-3xl bg-gradient-to-b from-sasak-card to-sasak-dark border border-sasak-gold/30 p-6 sm:p-8 flex flex-col items-center justify-center gold-border-glow group">
+                        <div class="absolute top-3 left-3 w-8 h-8 border-t-2 border-l-2 border-sasak-gold/60 rounded-tl-xl"></div>
+                        <div class="absolute top-3 right-3 w-8 h-8 border-t-2 border-r-2 border-sasak-gold/60 rounded-tr-xl"></div>
+                        <div class="absolute bottom-3 left-3 w-8 h-8 border-b-2 border-l-2 border-sasak-gold/60 rounded-bl-xl"></div>
+                        <div class="absolute bottom-3 right-3 w-8 h-8 border-b-2 border-r-2 border-sasak-gold/60 rounded-br-xl"></div>
+
+                        <svg viewBox="0 0 320 320" class="w-full h-auto max-h-72 drop-shadow-[0_18px_28px_rgba(0,0,0,0.85)] animate-drum-beat">
+                            <defs>
+                                <linearGradient id="woodBody" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" stop-color="#2A170D"/>
+                                    <stop offset="35%" stop-color="#5C3419"/>
+                                    <stop offset="65%" stop-color="#754322"/>
+                                    <stop offset="100%" stop-color="#241209"/>
+                                </linearGradient>
+                                <linearGradient id="goldTrim" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#F7DF8B"/>
+                                    <stop offset="50%" stop-color="#D4AF37"/>
+                                    <stop offset="100%" stop-color="#8C6A14"/>
+                                </linearGradient>
+                                <radialGradient id="drumSkin" cx="50%" cy="50%" r="50%">
+                                    <stop offset="0%" stop-color="#F7EBD2"/>
+                                    <stop offset="75%" stop-color="#DFC496"/>
+                                    <stop offset="100%" stop-color="#B08D55"/>
+                                </radialGradient>
+                            </defs>
+
+                            <circle cx="160" cy="160" r="138" fill="none" stroke="url(#goldTrim)" stroke-width="1" stroke-dasharray="4 6" opacity="0.55"/>
+                            <circle cx="160" cy="160" r="122" fill="none" stroke="#8B261D" stroke-width="2" opacity="0.45"/>
+
+                            <path d="M55 75 Q160 35 265 95" fill="none" stroke="#8B261D" stroke-width="14" stroke-linecap="round"/>
+                            <path d="M55 75 Q160 35 265 95" fill="none" stroke="url(#goldTrim)" stroke-width="3" stroke-dasharray="6 4"/>
+
+                            <g transform="rotate(-14 160 165)">
+                                <path d="M95 75 C95 60, 225 60, 225 75 L215 245 C215 262, 105 262, 105 245 Z" fill="url(#woodBody)" stroke="url(#goldTrim)" stroke-width="2.5"/>
+                                <rect x="99" y="142" width="122" height="32" fill="#8B261D" opacity="0.9"/>
+                                <path d="M105 158 L120 146 L135 158 L120 170 Z M145 158 L160 146 L175 158 L160 170 Z M185 158 L200 146 L215 158 L200 170 Z" fill="url(#goldTrim)"/>
+                                <path d="M98 85 L122 242 L145 85 L168 242 L192 85 L214 242" fill="none" stroke="#E6C78A" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" opacity="0.88"/>
+                                <path d="M222 85 L198 242 L175 85 L152 242 L128 85 L106 242" fill="none" stroke="#C89D54" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" opacity="0.75"/>
+                                <ellipse cx="160" cy="75" rx="65" ry="20" fill="url(#drumSkin)" stroke="url(#goldTrim)" stroke-width="4"/>
+                                <ellipse cx="160" cy="75" rx="48" ry="13" fill="none" stroke="#8B261D" stroke-width="1.2" opacity="0.5"/>
+                                <path d="M105 245 C105 262, 215 262, 215 245" fill="none" stroke="url(#goldTrim)" stroke-width="4.5"/>
+                            </g>
+
+                            <g transform="rotate(28 235 215)">
+                                <rect x="228" y="145" width="10" height="115" rx="5" fill="url(#goldTrim)"/>
+                                <circle cx="233" cy="142" r="14" fill="#F5EFE6" stroke="#8B261D" stroke-width="3"/>
+                            </g>
+                        </svg>
+
+                        <div class="mt-4 w-full bg-sasak-dark/80 backdrop-blur border border-sasak-gold/25 rounded-2xl p-3.5 flex items-center justify-between">
+                            <div>
+                                <p class="text-xs font-semibold text-sasak-goldLight">Gendang Beleq</p>
+                                <p class="text-[11px] text-sasak-muted">Klik tombol untuk uji suara tabuhan</p>
+                            </div>
+                            <button onclick="playRitmeDemo()" class="px-4 py-2 rounded-xl bg-sasak-gold text-sasak-dark font-bold text-xs hover:bg-sasak-goldLight transition flex items-center space-x-1.5 shadow">
+                                <i class="fas fa-play"></i>
+                                <span>Tabuh</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 2. SEJARAH GENDANG BELEQ ==================== -->
+    <section id="sejarah" class="py-20 sm:py-28 bg-sasak-surface relative border-t border-sasak-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-sasak-gold text-xs font-bold uppercase tracking-[0.25em]">Jejak Leluhur Lombok</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 text-sasak-cream">
+                    Sejarah & Transformasi <span class="text-sasak-gold">Gendang Beleq</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-sasak-gold to-transparent mx-auto mt-4"></div>
+                <p class="text-sasak-muted mt-4 text-sm sm:text-base leading-relaxed">
+                    Kata <em>"Beleq"</em> dalam bahasa Sasak berarti <strong>besar</strong>. Dahulu kala, gema tabuhannya menggetarkan medan laga untuk membakar keberanian prajurit, kini bertransformasi menjadi jantung perayaan adat dan persaudaraan masyarakat Lombok.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+                <div class="lg:col-span-5 bg-sasak-card rounded-3xl p-6 sm:p-8 border border-sasak-gold/25 shadow-xl relative overflow-hidden">
+                    <div class="absolute top-0 right-0 w-32 h-32 bg-sasak-gold/10 rounded-bl-full pointer-events-none"></div>
+                    <div class="w-12 h-12 rounded-2xl bg-sasak-wood flex items-center justify-center text-sasak-gold text-xl mb-5 border border-sasak-gold/30">
+                        <i class="fas fa-crown"></i>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-sasak-cream mb-3">Dari Medan Perang Selaparang</h3>
+                    <p class="text-sasak-muted text-sm sm:text-base leading-relaxed mb-4">
+                        Pada masa kejayaan <strong class="text-sasak-goldLight">Kerajaan Selaparang</strong> di Lombok Timur, Gendang Beleq bukan sekadar hiburan, melainkan instrumen sakral pengobar semangat tempur (<em>musik perang</em>). Suara dentuman rendahnya yang menggelegar mampu terdengar hingga berkilo-kilometer, menyatukan langkah prajurit yang berangkat maupun menyambut kepulangan pasukan dari medan juang.
+                    </p>
+                    <p class="text-sasak-muted text-sm sm:text-base leading-relaxed mb-6">
+                        Seiring masuknya ajaran Islam dan berkembangnya tatanan sosial masyarakat Sasak, fungsi Gendang Beleq mengalami akulturasi luhur menjadi pengiring upacara keagamaan, penyambutan tamu kehormatan, hingga prosesi pernikahan adat <strong class="text-sasak-goldLight">Merariq</strong> dan <strong class="text-sasak-goldLight">Nyongkolan</strong>.
+                    </p>
+                    <div class="p-4 rounded-2xl bg-sasak-dark/70 border-l-4 border-sasak-gold">
+                        <p class="font-serif italic text-sasak-cream text-sm">
+                            "Bukan sekadar bunyi kayu dan kulit, Gendang Beleq adalah detak jantung kebersamaan Suku Sasak yang memuliakan tamu dan leluhur."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="group relative pl-8 sm:pl-10 border-l-2 border-sasak-gold/40 hover:border-sasak-gold transition-colors">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-sasak-dark border-4 border-sasak-gold group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-sasak-card/80 hover:bg-sasak-card p-5 sm:p-6 rounded-2xl border border-sasak-gold/15 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sasak-crimson/30 text-sasak-goldLight text-xs font-bold mb-2">Abad ke-14 – ke-16 • Era Kerajaan Selaparang</span>
+                            <h4 class="font-serif text-xl font-bold text-sasak-cream">Musik Pengobar Semangat Prajurit</h4>
+                            <p class="text-sasak-muted text-sm mt-2 leading-relaxed">
+                                Digunakan secara khusus oleh pasukan kerajaan saat berangkat dan pulang dari peperangan. Ritme tabuhan yang cepat dan bertenaga berfungsi meningkatkan adrenalin dan solidaritas barisan prajurit Sasak.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="group relative pl-8 sm:pl-10 border-l-2 border-sasak-gold/40 hover:border-sasak-gold transition-colors">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-sasak-dark border-4 border-sasak-gold group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-sasak-card/80 hover:bg-sasak-card p-5 sm:p-6 rounded-2xl border border-sasak-gold/15 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sasak-wood text-sasak-goldLight text-xs font-bold mb-2">Abad ke-17 – ke-18 • Akulturasi & Syiar Budaya</span>
+                            <h4 class="font-serif text-xl font-bold text-sasak-cream">Peralihan ke Upacara Adat & Ritual Sakral</h4>
+                            <p class="text-sasak-muted text-sm mt-2 leading-relaxed">
+                                Setelah masa peperangan mereda, para tetua adat mengalihfungsikan Gendang Beleq sebagai pengiring ritual <em>Gawe Beleq</em> (perayaan besar), khitanan, Maulid Adat, dan upacara doa keselamatan desa.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="group relative pl-8 sm:pl-10 border-l-2 border-sasak-gold/40 hover:border-sasak-gold transition-colors">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-sasak-dark border-4 border-sasak-gold group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-sasak-card/80 hover:bg-sasak-card p-5 sm:p-6 rounded-2xl border border-sasak-gold/15 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sasak-wood text-sasak-goldLight text-xs font-bold mb-2">Abad ke-19 – ke-20 • Tradisi Merariq & Nyongkolan</span>
+                            <h4 class="font-serif text-xl font-bold text-sasak-cream">Ikon Kemegahan Pernikahan Suku Sasak</h4>
+                            <p class="text-sasak-muted text-sm mt-2 leading-relaxed">
+                                Gendang Beleq menjadi bagian tak terpisahkan dalam prosesi <em>Nyongkolan</em>, yakni arak-arakan pengantin menuju kediaman mempelai wanita yang diiringi tarian dinamis para penabuh berbusana adat lengkap.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="group relative pl-8 sm:pl-10 border-l-2 border-transparent">
+                        <div class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-sasak-gold border-4 border-sasak-dark group-hover:scale-125 transition-transform"></div>
+                        <div class="bg-sasak-card/80 hover:bg-sasak-card p-5 sm:p-6 rounded-2xl border border-sasak-gold/30 transition-all">
+                            <span class="inline-block px-3 py-1 rounded-full bg-sasak-gold/20 text-sasak-gold text-xs font-bold mb-2">Era Modern • Panggung Dunia & Pelestarian</span>
+                            <h4 class="font-serif text-xl font-bold text-sasak-cream">Duta Budaya Lombok & Penyambutan Tamu Agung</h4>
+                            <p class="text-sasak-muted text-sm mt-2 leading-relaxed">
+                                Kini Gendang Beleq menyambut tamu kenegaraan, membuka festival pariwisata internasional di Mandalika & Senggigi, serta dipelajari oleh sanggar-sanggar generasi muda di seluruh penjuru Pulau Lombok.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== 3. ALAT MUSIK TRADISIONAL (ANSAMBEL) ==================== -->
+    <section id="instrumen" class="py-20 sm:py-28 bg-sasak-dark relative songket-bg border-t border-sasak-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-sasak-gold text-xs font-bold uppercase tracking-[0.25em]">Harmoni Ansambel Sasak</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 text-sasak-cream">
+                    Instrumen Pembentuk <span class="text-sasak-gold">Gendang Beleq</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-sasak-gold to-transparent mx-auto mt-4"></div>
+                <p class="text-sasak-muted mt-4 text-sm sm:text-base">
+                    Satu pertunjukan Gendang Beleq dimainkan secara berkelompok (13 hingga 17 pemain) yang memadukan instrumen pukul perkusi dan tiup. Klik setiap kartu instrumen untuk melihat detail filosofi dan dengarkan karakter suaranya.
+                </p>
+            </div>
+
+            <div id="instrumentsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 4. GALERI FOTO & PERTUNJUKAN VIDEO LOKAL ==================== -->
+    <section id="galeri" class="py-20 sm:py-28 bg-sasak-surface border-t border-sasak-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+                <div>
+                    <span class="text-sasak-gold text-xs font-bold uppercase tracking-[0.25em]">Dokumentasi Visual & Audio</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 text-sasak-cream">
+                        Galeri & <span class="text-sasak-gold">Pertunjukan</span>
+                    </h2>
+                </div>
+
+                <div class="inline-flex p-1.5 rounded-2xl bg-sasak-dark border border-sasak-gold/25 self-start md:self-auto">
+                    <button onclick="filterGallery('semua')" data-filter="semua" class="gallery-tab active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all bg-sasak-gold text-sasak-dark">
+                        Semua Dokumentasi
+                    </button>
+                    <button onclick="filterGallery('foto')" data-filter="foto" class="gallery-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-sasak-muted hover:text-sasak-cream">
+                        Foto Pertunjukan
+                    </button>
+                    <button onclick="filterGallery('video')" data-filter="video" class="gallery-tab px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold transition-all text-sasak-muted hover:text-sasak-cream">
+                        Video Dokumentasi
+                    </button>
+                </div>
+            </div>
+
+            <!-- GRID 3 VIDEO LOKAL (TAMPIL SEMUA SEKALIGUS) -->
+            <div id="videoSectionContainer" class="mb-14 transition-all duration-300">
+                <div class="flex items-center justify-between mb-5">
+                    <h3 class="font-serif text-xl sm:text-2xl font-bold text-sasak-cream flex items-center gap-2.5">
+                        <i class="fas fa-film text-sasak-gold"></i>
+                        <span>Video Pertunjukan (3 Video)</span>
+                    </h3>
+                    <span class="text-xs text-sasak-muted">Sumber: File Video Lokal (.mp4)</span>
+                </div>
+
+                <div id="videoCardsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+            </div>
+
+            <!-- GRID GALERI FOTO PERTUNJUKAN -->
+            <div id="photoGalleryGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 5. ARTIKEL & WAWASAN BUDAYA ==================== -->
+    <section id="artikel" class="py-20 sm:py-28 bg-sasak-dark relative songket-bg border-t border-sasak-gold/15">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-14">
+                <span class="text-sasak-gold text-xs font-bold uppercase tracking-[0.25em]">Pustaka & Literasi Sasak</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold mt-2 text-sasak-cream">
+                    Artikel & <span class="text-sasak-gold">Wawasan Budaya</span>
+                </h2>
+                <div class="w-24 h-1 bg-gradient-to-r from-transparent via-sasak-gold to-transparent mx-auto mt-4"></div>
+                <p class="text-sasak-muted mt-4 text-sm sm:text-base">
+                    Selami makna filosofis di balik setiap dentuman Gendang Beleq, tata krama adat Nyongkolan, hingga upaya pewarisan seni tradisi kepada generasi muda Lombok.
+                </p>
+            </div>
+
+            <div id="articlesGrid" class="grid grid-cols-1 md:grid-cols-3 gap-8"></div>
+        </div>
+    </section>
+
+    <!-- ==================== 6. AJAKAN PELESTARIAN & FOOTER ==================== -->
+    <footer class="bg-sasak-surface border-t border-sasak-gold/25 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-gradient-to-r from-sasak-wood via-sasak-card to-sasak-wood border border-sasak-gold/30 p-8 sm:p-10 mb-14 flex flex-col lg:flex-row items-center justify-between gap-6 shadow-2xl">
+                <div class="text-center lg:text-left max-w-2xl">
+                    <span class="text-sasak-goldLight text-xs font-bold uppercase tracking-widest">Lestarikan Warisan Leluhur</span>
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sasak-cream mt-1">
+                        Jaga Gema Gendang Beleq Tetap Hidup di Bumi Gora
+                    </h3>
+                    <p class="text-sasak-muted text-sm mt-2">
+                        Dukung sanggar seni lokal, perkenalkan filosofi budaya Sasak kepada generasi muda, dan jadilah bagian dari pelestarian identitas Pulau Lombok.
+                    </p>
+                </div>
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="openSupportModal()" class="px-6 py-3.5 rounded-2xl bg-sasak-gold hover:bg-sasak-goldLight text-sasak-dark font-bold text-sm transition shadow-lg">
+                        Gabung Komunitas Budaya
+                    </button>
+                    <a href="#beranda" class="px-6 py-3.5 rounded-2xl bg-sasak-dark/80 hover:bg-sasak-dark text-sasak-cream border border-sasak-gold/30 font-semibold text-sm transition">
+                        Kembali ke Atas
+                    </a>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-sasak-gold/15">
+                <div class="md:col-span-5 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-sasak-gold/20 border border-sasak-gold/40 flex items-center justify-center text-sasak-gold">
+                            <i class="fas fa-drum"></i>
+                        </div>
+                        <span class="font-serif text-xl font-bold text-sasak-cream">GENDANG <span class="text-sasak-gold">BELEQ</span></span>
+                    </div>
+                    <p class="text-sasak-muted text-sm leading-relaxed">
+                        Portal edukasi dan promosi seni pertunjukan tradisional Suku Sasak, Pulau Lombok, Nusa Tenggara Barat. Dedikasi untuk merawat harmoni, sejarah, dan kearifan lokal Nusantara.
+                    </p>
+                </div>
+
+                <div class="md:col-span-3 space-y-3">
+                    <h4 class="font-serif text-base font-bold text-sasak-goldLight">Navigasi Cepat</h4>
+                    <ul class="space-y-2 text-sm text-sasak-muted">
+                        <li><a href="#beranda" class="hover:text-sasak-gold transition">Beranda Utama</a></li>
+                        <li><a href="#sejarah" class="hover:text-sasak-gold transition">Sejarah Kerajaan Selaparang</a></li>
+                        <li><a href="#instrumen" class="hover:text-sasak-gold transition">Ansambel Alat Musik</a></li>
+                        <li><a href="#galeri" class="hover:text-sasak-gold transition">Galeri & Video Pertunjukan</a></li>
+                        <li><a href="#artikel" class="hover:text-sasak-gold transition">Artikel Wawasan Budaya</a></li>
+                    </ul>
+                </div>
+
+                <div class="md:col-span-4 space-y-3">
+                    <h4 class="font-serif text-base font-bold text-sasak-goldLight">Pusat Kebudayaan & Informasi</h4>
+                    <ul class="space-y-2.5 text-sm text-sasak-muted">
+                        <li class="flex items-start space-x-2.5">
+                            <i class="fas fa-map-marker-alt text-sasak-gold mt-1"></i>
+                            <span>Taman Budaya Provinsi NTB & Desa Wisata Adat Sade / Sukarara, Pulau Lombok</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fas fa-envelope text-sasak-gold"></i>
+                            <span>lestari@gendangbeleqlombok.id</span>
+                        </li>
+                        <li class="flex items-center space-x-2.5">
+                            <i class="fas fa-calendar-check text-sasak-gold"></i>
+                            <span>Pertunjukan Adat: Setiap Upacara Nyongkolan & Festival Budaya</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-sasak-muted gap-4">
+                <p>&copy; 2026 Portal Budaya Gendang Beleq Lombok. Dilestarikan untuk Kebanggaan Suku Sasak & Indonesia.</p>
+                <p class="text-sasak-gold/80">Tabe Wabillahi Taufik Walhidayah • Salam Budaya Sasak</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL ==================== -->
+    <div id="instrumentModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-sasak-card border border-sasak-gold/40 rounded-3xl max-w-xl w-full p-6 sm:p-8 relative shadow-2xl transform transition-all">
+            <button onclick="closeModal('instrumentModal')" aria-label="Tutup" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-sasak-dark hover:bg-sasak-crimson text-sasak-cream flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="instrumentModalContent"></div>
+        </div>
+    </div>
+
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-md">
+        <div class="bg-sasak-card border border-sasak-gold/40 rounded-3xl max-w-3xl w-full overflow-hidden relative shadow-2xl">
+            <button onclick="closeModal('lightboxModal')" aria-label="Tutup Lightbox" class="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-black/70 hover:bg-sasak-crimson text-white flex items-center justify-center transition">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="lightboxContent"></div>
+        </div>
+    </div>
+
+    <div id="articleModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-sm">
+        <div class="bg-sasak-surface border border-sasak-gold/35 rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden relative shadow-2xl">
+            <div class="flex items-center justify-between px-6 py-4 bg-sasak-card border-b border-sasak-gold/20">
+                <span class="text-xs font-bold uppercase tracking-widest text-sasak-gold">Pustaka Budaya Sasak</span>
+                <button onclick="closeModal('articleModal')" aria-label="Tutup Artikel" class="w-9 h-9 rounded-full bg-sasak-dark hover:bg-sasak-crimson text-sasak-cream flex items-center justify-center transition">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="articleModalBody" class="p-6 sm:p-8 overflow-y-auto space-y-4"></div>
+        </div>
+    </div>
+
+    <div id="supportModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+        <div class="bg-sasak-card border border-sasak-gold/40 rounded-3xl max-w-md w-full p-6 sm:p-8 relative shadow-2xl">
+            <button onclick="closeModal('supportModal')" aria-label="Tutup" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-sasak-dark text-sasak-cream flex items-center justify-center">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center space-y-3 mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-sasak-gold/20 text-sasak-gold flex items-center justify-center mx-auto text-2xl">
+                    <i class="fas fa-hands-helping"></i>
+                </div>
+                <h3 class="font-serif text-2xl font-bold text-sasak-cream">Sahabat Budaya Sasak</h3>
+                <p class="text-xs sm:text-sm text-sasak-muted">Daftarkan diri atau sanggar Anda untuk mendapatkan jadwal lokakarya tabuh Gendang Beleq dan agenda festival budaya Lombok.</p>
+            </div>
+            <form onsubmit="handleJoinCommunity(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-semibold text-sasak-goldLight mb-1">Nama Lengkap</label>
+                    <input type="text" required placeholder="Contoh: Lalu Ahmad Wirawan" class="w-full px-4 py-3 rounded-xl bg-sasak-dark border border-sasak-gold/25 text-sasak-cream text-sm focus:outline-none focus:border-sasak-gold">
+                </div>
+                <div>
+                    <label class="block text-xs font-semibold text-sasak-goldLight mb-1">Asal Daerah / Sanggar</label>
+                    <input type="text" required placeholder="Contoh: Praya, Lombok Tengah" class="w-full px-4 py-3 rounded-xl bg-sasak-dark border border-sasak-gold/25 text-sasak-cream text-sm focus:outline-none focus:border-sasak-gold">
+                </div>
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-sasak-gold hover:bg-sasak-goldLight text-sasak-dark font-bold text-sm transition">
+                    Kirim Dukungan Pelestarian
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 transform translate-y-24 opacity-0 transition-all duration-300 bg-sasak-card border border-sasak-gold text-sasak-cream px-5 py-3.5 rounded-2xl shadow-2xl flex items-center space-x-3 max-w-sm">
+        <i class="fas fa-check-circle text-sasak-gold text-lg"></i>
+        <span id="toastMessage" class="text-xs sm:text-sm font-medium">Pesan notifikasi</span>
+    </div>
+
+    <!-- ==================== SCRIPT LOGIKA & INTERAKTIVITAS ==================== -->
+    <script>
+        const instrumentsData = [
+            {
+                id: 'gendang-beleq',
+                name: 'Gendang Beleq',
+                role: 'Instrumen Utama & Pemimpin Ritme',
+                soundChar: 'Dentuman bas dalam, berwibawa, dan menggetarkan dada (Nada Rendah & Tinggi).',
+                philosophy: 'Terdiri dari dua gendang raksasa berdiameter ±50 cm dan panjang hingga 1 meter',
+                material: 'Kayu pohon nangka atau merbau pilihan yang dilubangi secara tradisional, dengan membran kulit kambing atau sapi yang diikat rotan.',
+                toneType: 'gendang',
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 mx-auto">
+                        <ellipse cx="45" cy="60" rx="14" ry="30" fill="#5C3419" stroke="#D4AF37" stroke-width="2"/>
+                        <path d="M45 30 L85 35 C93 35, 93 85, 85 85 L45 90 Z" fill="#3E2718" stroke="#D4AF37" stroke-width="2"/>
+                        <ellipse cx="45" cy="60" rx="10" ry="24" fill="#E6C78A"/>
+                        <path d="M52 32 L64 87 L76 34 L86 84" fill="none" stroke="#F3D576" stroke-width="1.6"/>
+                      </svg>`
+            },
+            {
+                id: 'gong-reong',
+                name: 'Gong & Reong / Terumpang',
+                role: 'Penjaga Ketukan & Melodi Utama',
+                soundChar: 'Gaung logam panjang (Gong) dipadu denting melodi ritmis beruntun (Reong).',
+                philosophy: 'Gong besar berfungsi sebagai penanda akhir siklus ketukan dan pengunci harmoni, sedangkan Reong (Terumpang) terdiri dari beberapa bonang kecil yang dimainkan dua orang untuk merangkai melodi khas gending Sasak.',
+                material: 'Perunggu dan kuningan tempaan tangan perajin logam tradisional Lombok.',
+                toneType: 'gong',
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 mx-auto">
+                        <path d="M25 98 L25 25 L95 25 L95 98" fill="none" stroke="#8B261D" stroke-width="4" stroke-linecap="round"/>
+                        <circle cx="60" cy="60" r="28" fill="#B8860B" stroke="#F3D576" stroke-width="2.5"/>
+                        <circle cx="60" cy="60" r="10" fill="#F3D576"/>
+                      </svg>`
+            },
+            {
+                id: 'petuk-rincik',
+                name: 'Petuk & Rincik / Ceng-ceng',
+                role: 'Pengatur Tempo & Dinamika Energik',
+                soundChar: 'Gemericik logam cepat dan tajam (Rincik) diselingi ketukan konstan (Petuk).',
+                philosophy: 'Rincik atau Ceng-ceng (simbal kecil berpasangan) memberikan efek semarak dan semangat membara pada gerakan para penari. Petuk menjaga agar tempo ansambel tetap stabil saat dimainkan sambil berjalan dalam prosesi Nyongkolan.',
+                material: 'Lempengan perunggu tipis berbentuk piringan berujung cembung dengan pegangan tali kain merah.',
+                toneType: 'rincik',
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 mx-auto">
+                        <ellipse cx="48" cy="65" rx="24" ry="8" transform="rotate(-20 48 65)" fill="#D4AF37" stroke="#F3D576" stroke-width="1.5"/>
+                        <ellipse cx="72" cy="52" rx="24" ry="8" transform="rotate(15 72 52)" fill="#F3D576" stroke="#8B261D" stroke-width="1.5"/>
+                        <circle cx="72" cy="48" r="5" fill="#8B261D"/>
+                      </svg>`
+            },
+            {
+                id: 'suling-onter',
+                name: 'Suling & Onter-onter',
+                role: 'Alunan Jiwa & Simbol Keagungan',
+                soundChar: 'Tiupan melodi bambu yang merdu mendayu berpadu gemerincing hiasan tiang Onter.',
+                philosophy: 'Suling bambu Sasak menyisipkan nuansa kelembutan di tengah gemuruh perkusi. Sementara Onter-onter adalah tongkat berhias umbul-umbul dan kerincing kuningan yang digerakkan penari pengiring sebagai simbol kemuliaan.',
+                material: 'Bambu tamiang pilihan untuk suling, serta kayu berukir berhias kain tenun dan giring-giring logam untuk Onter.',
+                toneType: 'suling',
+                svg: `<svg viewBox="0 0 120 120" class="w-20 h-20 mx-auto">
+                        <rect x="22" y="82" width="84" height="7" rx="3.5" transform="rotate(-38 22 82)" fill="#D4AF37" stroke="#5C3419" stroke-width="1.5"/>
+                        <circle cx="48" cy="64" r="2" fill="#0E0B09"/>
+                        <circle cx="58" cy="56" r="2" fill="#0E0B09"/>
+                        <circle cx="68" cy="48" r="2" fill="#0E0B09"/>
+                        <path d="M82 26 Q98 22 95 40" fill="none" stroke="#8B261D" stroke-width="3"/>
+                      </svg>`
+            }
+        ];
+
+        // UBAH `videoUrl` DI BAWAH INI sesuai nama/path file video lokal Anda (misalnya: "videos/nyongkolan.mp4")
+        const videoPlaylistData = [
+            {
+                id: 'vid-1',
+                title: 'Atraksi Gendang Beleq Nyongkolan',
+                videoUrl: 'gendang 2.mp4',
+                location: 'Lombok Tengah',
+                desc: 'Formasi lengkap penabuh Gendang Mama dan Nina mengiringi arak-arakan pengantin Sasak dengan tarian berputar yang dinamis.'
+            },
+            {
+                id: 'vid-2',
+                title: 'Tabuh Gema begawe',
+                videoUrl: 'Video Project 3.mp4',
+                location: 'Selaparang, Lombok Timur',
+                desc: 'Koreografi gagah yang merepresentasikan semangat prajurit Kerajaan Selaparang saat menyambut kemenangan.'
+            },
+            {
+                id: 'vid-3',
+                title: 'Harmoni Gendang Beleq',
+                videoUrl: 'gendang 3.mp4',
+                location: 'Taman Budaya Mataram',
+                desc: 'Sesi akustik membedah pola sahut-menyahut antara Gendang Mama, Gendang Nina, Reong, dan Gong.'
+            }
+        ];
+
+        const photoGalleryData = [
+            {
+                id: 'foto-1',
+                category: 'foto',
+                imageUrl: 'foto 1.jpg',
+                title: 'Formasi Penabuh Gendang Mama & Nina',
+                location: 'Desa Adat Sade, Lombok Tengah',
+                year: 'Dokumentasi Budaya',
+                description: 'Para seniman Sasak mengenakan busana adat Pegon hitam berpadu kain tenun Songket Subahnale dan Sapuk (ikat kepala) saat menabuh Gendang Beleq secara serempak.',
+                palette: ['#3E2718', '#D4AF37', '#8B261D'],
+                sceneType: 'formasi'
+            },
+            {
+                id: 'foto-2',
+                category: 'foto',
+                imageUrl: 'images (3).jpg',
+                title: 'Prosesi Arak-Arakan Nyongkolan',
+                location: 'Praya, Lombok Tengah',
+                year: 'Tradisi Pernikahan Sasak',
+                description: 'Kemeriahan prosesi Nyongkolan di mana rombongan Gendang Beleq berjalan di barisan depan mengiringi kedua mempelai menuju rumah keluarga pengantin wanita.',
+                palette: ['#5C3419', '#F3D576', '#18120E'],
+                sceneType: 'nyongkolan'
+            },
+            {
+                id: 'foto-3',
+                category: 'foto',
+                imageUrl: 'images (2).jpg',
+                title: 'Detail Ukiran & Tali Rotan Gendang',
+                location: 'Sentra Kerajinan Loyok, Lombok Timur',
+                year: 'Kriya Instrumen',
+                description: 'Keahlian tangan perajin Lombok dalam menganyam tali rotan pengencang kulit (jangat) yang menentukan kejernihan dan kekuatan resonansi suara Gendang Beleq.',
+                palette: ['#2A170D', '#D4AF37', '#B08D55'],
+                sceneType: 'detail'
+            },
+            {
+                id: 'foto-4',
+                category: 'foto',
+                imageUrl: 'images.jpg',
+                title: 'Tarian Penari Jangger',
+                location: 'Lombok Tengah',
+                year: 'Festival Pesona Lombok',
+                description: 'Penari pembawa Onter dan Gong menampilkan gerakan lincah penuh wibawa sebagai simbol penghormatan kepada tamu agung yang berkunjung ke Pulau Lombok.',
+                palette: ['#8B261D', '#D4AF37', '#221913'],
+                sceneType: 'tari'
+            },
+            {
+                id: 'foto-5',
+                category: 'foto',
+                imageUrl: 'foto 2.jpg',
+                title: 'Tabuhan Senja di Kaki Gunung Rinjani',
+                location: 'Sembalun, Lombok Timur',
+                year: 'Pertunjukan Alam',
+                description: 'Gema Gendang Beleq berpadu dengan panorama lembah Sembalun dan kemegahan Gunung Rinjani yang disakralkan masyarakat Suku Sasak.',
+                palette: ['#1F1612', '#F3D576', '#3E2718'],
+                sceneType: 'rinjani'
+            },
+            {
+                id: 'foto-6',
+                category: 'foto',
+                imageUrl: 'images (1).jpg',
+                title: 'Sanggar Generasi Muda Sasak',
+                location: 'Mataram, Nusa Tenggara Barat',
+                year: 'Pewarisan Budaya',
+                description: 'Latihan rutin generasi muda Lombok mempelajari pola ketukan klasik agar warisan leluhur tetap lestari di tengah arus modernisasi.',
+                palette: ['#3E2718', '#E6C78A', '#8B261D'],
+                sceneType: 'sanggar'
+            }
+        ];
+
+        const articlesData = [
+            {
+                id: 'art-1',
+                category: 'Filosofi & Makna',
+                readTime: '4 Menit Baca',
+                date: 'Wawasan Sasak',
+                title: 'Filosofi di Balik Gendang Mama dan Gendang Nina',
+                excerpt: 'Mengapa Gendang Beleq selalu dimainkan berpasangan? Mengungkap makna keseimbangan maskulin dan feminin dalam kosmologi masyarakat Suku Sasak.',
+                content: [
+                    'Dalam setiap pertunjukan Gendang Beleq, dua instrumen utama yang menjadi pusat perhatian adalah Gendang Mama dan Gendang Nina. Dalam bahasa Sasak, "Mama" berarti laki-laki, sedangkan "Nina" berarti perempuan. Penamaan ini bukan sekadar pembeda ukuran atau nada, melainkan cerminan filosofi kehidupan masyarakat Lombok.',
+                    'Gendang Mama memiliki rongga resonansi yang lebih besar sehingga menghasilkan suara bas yang dalam, berat, dan berwibawa. Sementara Gendang Nina menghasilkan nada yang lebih tinggi, jernih, dan lincah. Ketika keduanya ditabuh secara bersahutan (saling mengisi ruang ketukan), terciptalah harmoni yang utuh.',
+                    'Bagi masyarakat Sasak, harmoni antara Gendang Mama dan Gendang Nina melambangkan keharmonisan rumah tangga dan tatanan sosial: bahwa laki-laki dan perempuan memiliki peran yang saling melengkapi, tidak saling mendominasi, serta bergerak seirama menuju tujuan mulia bersama.'
+                ]
+            },
+            {
+                id: 'art-2',
+                category: 'Adat & Tradisi',
+                readTime: '5 Menit Baca',
+                date: 'Tradisi Lombok',
+                title: 'Peran Gendang Beleq dalam Tradisi Nyongkolan Suku Sasak',
+                excerpt: 'Nyongkolan bukan sekadar arak-arakan meriah, melainkan pengumuman resmi ikatan pernikahan di hadapan masyarakat dengan iringan Gendang Beleq.',
+                content: [
+                    'Dalam rangkaian upacara pernikahan adat Suku Sasak (Merariq), prosesi Nyongkolan merupakan puncak perayaan yang paling dinantikan. Kedua mempelai mengenakan busana kebesaran adat Sasak—Lambung atau Pegon berhias benang emas—berjalan diiringi keluarga besar dan kelompok kesenian Gendang Beleq.',
+                    'Kehadiran Gendang Beleq dalam Nyongkolan memiliki fungsi sosial yang sangat penting. Suara dentumannya yang menggema menjadi penanda sekaligus pemberitahuan resmi kepada seluruh warga desa bahwa kedua mempelai telah sah menikah menurut agama dan adat, sehingga terhindar dari fitnah sosial.',
+                    'Selain itu, tarian para penabuh Gendang Beleq yang penuh semangat mencerminkan doa restu agar keluarga baru yang dibangun senantiasa diberi kekuatan, kegembiraan, dan kemakmuran.'
+                ]
+            },
+            {
+                id: 'art-3',
+                category: 'Pelestarian Budaya',
+                readTime: '4 Menit Baca',
+                date: 'Generasi Penerus',
+                title: 'Pelestarian Gendang Beleq di Kalangan Generasi Muda',
+                excerpt: 'Bagaimana sanggar seni dan festival budaya di Lombok menumbuhkan kebanggaan anak muda untuk menjaga dentuman warisan leluhur.',
+                content: [
+                    'Di tengah pesatnya perkembangan pariwisata global di Pulau Lombok, tantangan terbesar bagi kesenian tradisional adalah menjaga keaslian nilai sekaligus menarik minat generasi muda. Kabar baiknya, Gendang Beleq justru menjadi salah satu seni tradisi yang paling dicintai remaja Sasak.',
+                    'Di berbagai desa dari Lombok Barat hingga Lombok Timur, sanggar-sanggar seni aktif membuka ruang latihan bagi pelajar. Mereka tidak hanya belajar teknik menabuh dengan stamina fisik yang prima—mengingat bobot gendang yang mencapai belasan kilogram—tetapi juga mempelajari etika berbusana adat dan sejarah Selaparang.',
+                    'Kolaborasi Gendang Beleq dalam berbagai perhelatan nasional dan internasional membuktikan bahwa budaya lokal memiliki daya pikat kelas dunia apabila dirawat dengan penuh rasa bangga.'
+                ]
+            }
+        ];
+
+        function renderInstruments() {
+            const grid = document.getElementById('instrumentsGrid');
+            grid.innerHTML = instrumentsData.map(item => `
+                <div onclick="openInstrumentModal('${item.id}')" class="group cursor-pointer bg-sasak-card/90 hover:bg-sasak-card rounded-3xl p-6 border border-sasak-gold/20 hover:border-sasak-gold transition-all duration-300 flex flex-col justify-between shadow-lg hover:-translate-y-1.5">
+                    <div>
+                        <div class="w-full py-5 rounded-2xl bg-sasak-dark/70 border border-sasak-gold/15 mb-5 group-hover:border-sasak-gold/40 transition-colors flex items-center justify-center">
+                            ${item.svg}
+                        </div>
+                        <span class="text-[11px] font-bold uppercase tracking-wider text-sasak-gold">${item.role}</span>
+                        <h3 class="font-serif text-xl font-bold text-sasak-cream mt-1 group-hover:text-sasak-goldLight transition-colors">${item.name}</h3>
+                        <p class="text-sasak-muted text-xs sm:text-sm mt-2.5 leading-relaxed line-clamp-3">
+                            ${item.soundChar}
+                        </p>
+                    </div>
+                    <div class="mt-5 pt-4 border-t border-sasak-gold/15 flex items-center justify-between">
+                        <span class="text-xs font-semibold text-sasak-goldLight flex items-center gap-1.5">
+                            <span>Detail & Karakter</span>
+                            <i class="fas fa-arrow-right text-[10px] group-hover:translate-x-1 transition-transform"></i>
+                        </span>
+                        <button onclick="event.stopPropagation(); playInstrumentTone('${item.toneType}')" aria-label="Dengar ${item.name}" class="w-9 h-9 rounded-xl bg-sasak-gold/15 hover:bg-sasak-gold text-sasak-gold hover:text-sasak-dark flex items-center justify-center transition">
+                            <i class="fas fa-volume-up text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function generateArtisticSceneSVG(sceneType, palette) {
+            const [c1, c2, c3] = palette;
+            return `
+                <svg viewBox="0 0 400 260" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105">
+                    <defs>
+                        <linearGradient id="bg-${sceneType}" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="${c1}"/>
+                            <stop offset="60%" stop-color="${c3}"/>
+                            <stop offset="100%" stop-color="#0E0B09"/>
+                        </linearGradient>
+                    </defs>
+                    <rect width="400" height="260" fill="url(#bg-${sceneType})"/>
+                    <circle cx="200" cy="120" r="95" fill="none" stroke="${c2}" stroke-width="1" stroke-dasharray="5 5" opacity="0.4"/>
+                    <path d="M200 35 L285 120 L200 205 L115 120 Z" fill="none" stroke="${c2}" stroke-width="1.5" opacity="0.35"/>
+                    <path d="M0 215 L110 115 L195 165 L280 95 L400 185 L400 260 L0 260 Z" fill="#0E0B09" opacity="0.65"/>
+                    <g transform="translate(135, 72)">
+                        <ellipse cx="65" cy="58" rx="46" ry="34" fill="${c1}" stroke="${c2}" stroke-width="3"/>
+                        <path d="M32 32 L54 84 L76 32 L98 84" fill="none" stroke="#F3D576" stroke-width="2.2"/>
+                        <circle cx="65" cy="58" r="14" fill="${c2}" opacity="0.85"/>
+                    </g>
+                    <rect x="0" y="232" width="400" height="28" fill="#0E0B09" opacity="0.75"/>
+                </svg>
+            `;
+        }
+
+        function renderGalleryMedia(photo, isLightbox = false) {
+            if (photo.imageUrl && photo.imageUrl.trim() !== '') {
+                const zoomClass = isLightbox ? '' : 'transition-transform duration-400 group-hover:scale-105';
+                return `<img src="${photo.imageUrl}" alt="${photo.title}" class="w-full h-full object-cover ${zoomClass}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"><div style="display:none" class="w-full h-full">${generateArtisticSceneSVG(photo.sceneType, photo.palette)}</div>`;
+            }
+            return generateArtisticSceneSVG(photo.sceneType, photo.palette);
+        }
+
+        function renderPhotoGallery() {
+            const grid = document.getElementById('photoGalleryGrid');
+            grid.innerHTML = photoGalleryData.map(photo => `
+                <div onclick="openLightbox('${photo.id}')" class="gallery-item photo-item group cursor-pointer bg-sasak-card rounded-3xl overflow-hidden border border-sasak-gold/20 hover:border-sasak-gold transition-all shadow-xl">
+                    <div class="relative aspect-[16/11] overflow-hidden bg-sasak-dark">
+                        ${renderGalleryMedia(photo, false)}
+                        <div class="absolute inset-0 bg-gradient-to-t from-sasak-dark via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                        <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-sasak-dark/80 backdrop-blur border border-sasak-gold/30 text-[11px] font-semibold text-sasak-goldLight pointer-events-none">
+                            <i class="fas fa-camera mr-1"></i> ${photo.year}
+                        </span>
+                        <div class="absolute bottom-3 right-3 w-9 h-9 rounded-full bg-sasak-gold text-sasak-dark flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg pointer-events-none">
+                            <i class="fas fa-expand-alt text-xs"></i>
+                        </div>
+                    </div>
+                    <div class="p-5">
+                        <p class="text-[11px] text-sasak-gold font-semibold uppercase tracking-wider">${photo.location}</p>
+                        <h3 class="font-serif text-lg font-bold text-sasak-cream mt-1 group-hover:text-sasak-goldLight transition-colors">${photo.title}</h3>
+                        <p class="text-sasak-muted text-xs mt-2 line-clamp-2 leading-relaxed">${photo.description}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Merender 3 video lokal sekaligus sebagai kartu pemutar terpisah
+        function renderVideoCards() {
+            const grid = document.getElementById('videoCardsGrid');
+            grid.innerHTML = videoPlaylistData.map((vid, idx) => `
+                <div class="bg-sasak-card rounded-3xl border border-sasak-gold/25 hover:border-sasak-gold/60 overflow-hidden shadow-xl flex flex-col justify-between transition-all">
+                    <div class="relative aspect-video bg-black">
+                        <video id="local-video-${idx}" class="local-video-item w-full h-full object-cover" controls preload="metadata" playsinline onplay="pauseOtherVideos(${idx})">
+                            <source src="${vid.videoUrl}" type="video/mp4">
+                            Browser Anda tidak mendukung pemutar video HTML5.
+                        </video>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center justify-between gap-2 text-[11px] font-semibold uppercase tracking-wider">
+                                <span class="text-sasak-gold">${vid.location}</span>
+                                <span class="font-mono text-sasak-goldLight bg-sasak-dark/80 px-2.5 py-0.5 rounded-full border border-sasak-gold/20">${vid.videoUrl}</span>
+                            </div>
+                            <h4 class="font-serif text-lg font-bold text-sasak-cream mt-2">${vid.title}</h4>
+                            <p class="text-sasak-muted text-xs mt-2 leading-relaxed">${vid.desc}</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Menjeda video lain saat salah satu video mulai diputar agar suara tidak bertabrakan
+        function pauseOtherVideos(activeIdx) {
+            document.querySelectorAll('.local-video-item').forEach((videoEl, idx) => {
+                if (idx !== activeIdx && !videoEl.paused) {
+                    videoEl.pause();
+                }
+            });
+        }
+
+        function renderArticles() {
+            const grid = document.getElementById('articlesGrid');
+            grid.innerHTML = articlesData.map(art => `
+                <article class="bg-sasak-card rounded-3xl p-6 sm:p-7 border border-sasak-gold/20 hover:border-sasak-gold/60 transition-all flex flex-col justify-between shadow-xl">
+                    <div>
+                        <div class="flex items-center justify-between text-xs mb-4">
+                            <span class="px-3 py-1 rounded-full bg-sasak-wood text-sasak-goldLight font-semibold">${art.category}</span>
+                            <span class="text-sasak-muted"><i class="far fa-clock mr-1"></i>${art.readTime}</span>
+                        </div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold text-sasak-cream leading-snug mb-3">
+                            ${art.title}
+                        </h3>
+                        <p class="text-sasak-muted text-sm leading-relaxed">
+                            ${art.excerpt}
+                        </p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-sasak-gold/15 flex items-center justify-between">
+                        <span class="text-xs text-sasak-muted">${art.date}</span>
+                        <button onclick="openArticleModal('${art.id}')" class="inline-flex items-center space-x-2 text-xs sm:text-sm font-bold text-sasak-gold hover:text-sasak-goldLight transition">
+                            <span>Baca Selengkapnya</span>
+                            <i class="fas fa-book-open"></i>
+                        </button>
+                    </div>
+                </article>
+            `).join('');
+        }
+
+        function openInstrumentModal(id) {
+            const item = instrumentsData.find(i => i.id === id);
+            if (!item) return;
+
+            document.getElementById('instrumentModalContent').innerHTML = `
+                <div class="flex flex-col sm:flex-row items-center gap-6 mb-6">
+                    <div class="w-28 h-28 rounded-2xl bg-sasak-dark border border-sasak-gold/30 flex items-center justify-center shrink-0">
+                        ${item.svg}
+                    </div>
+                    <div class="text-center sm:text-left">
+                        <span class="text-xs font-bold uppercase tracking-widest text-sasak-gold">${item.role}</span>
+                        <h3 class="font-serif text-2xl sm:text-3xl font-bold text-sasak-cream mt-1">${item.name}</h3>
+                    </div>
+                </div>
+                <div class="space-y-4 text-sm">
+                    <div class="p-4 rounded-2xl bg-sasak-dark/70 border border-sasak-gold/15">
+                        <p class="text-xs font-bold text-sasak-goldLight uppercase mb-1">Karakteristik Suara</p>
+                        <p class="text-sasak-cream leading-relaxed">${item.soundChar}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sasak-dark/70 border border-sasak-gold/15">
+                        <p class="text-xs font-bold text-sasak-goldLight uppercase mb-1">Makna & Filosofi Sasak</p>
+                        <p class="text-sasak-muted leading-relaxed">${item.philosophy}</p>
+                    </div>
+                    <div class="p-4 rounded-2xl bg-sasak-dark/70 border border-sasak-gold/15">
+                        <p class="text-xs font-bold text-sasak-goldLight uppercase mb-1">Bahan Pembuatan Tradisional</p>
+                        <p class="text-sasak-muted leading-relaxed">${item.material}</p>
+                    </div>
+                </div>
+                <div class="mt-6 flex justify-end">
+                    <button onclick="playInstrumentTone('${item.toneType}')" class="px-6 py-3 rounded-xl bg-sasak-gold hover:bg-sasak-goldLight text-sasak-dark font-bold text-sm flex items-center space-x-2 transition">
+                        <i class="fas fa-volume-up"></i>
+                        <span>Simulasi Bunyi ${item.name.split(' ')[0]}</span>
+                    </button>
+                </div>
+            `;
+            showModal('instrumentModal');
+        }
+
+        function openLightbox(photoId) {
+            const photo = photoGalleryData.find(p => p.id === photoId);
+            if (!photo) return;
+
+            document.getElementById('lightboxContent').innerHTML = `
+                <div class="aspect-[16/9] w-full bg-sasak-dark overflow-hidden">
+                    ${renderGalleryMedia(photo, true)}
+                </div>
+                <div class="p-6 sm:p-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                        <span class="text-xs font-bold uppercase tracking-wider text-sasak-gold">${photo.location}</span>
+                        <span class="text-xs px-3 py-1 rounded-full bg-sasak-wood text-sasak-goldLight">${photo.year}</span>
+                    </div>
+                    <h3 class="font-serif text-2xl font-bold text-sasak-cream mb-3">${photo.title}</h3>
+                    <p class="text-sasak-muted text-sm sm:text-base leading-relaxed">${photo.description}</p>
+                </div>
+            `;
+            showModal('lightboxModal');
+        }
+
+        function openArticleModal(articleId) {
+            const art = articlesData.find(a => a.id === articleId);
+            if (!art) return;
+
+            document.getElementById('articleModalBody').innerHTML = `
+                <div class="flex items-center space-x-3 text-xs text-sasak-goldLight">
+                    <span class="px-3 py-1 rounded-full bg-sasak-wood font-semibold">${art.category}</span>
+                    <span>•</span>
+                    <span>${art.readTime}</span>
+                </div>
+                <h2 class="font-serif text-2xl sm:text-3xl font-bold text-sasak-cream leading-tight">${art.title}</h2>
+                <div class="w-16 h-1 bg-sasak-gold rounded-full"></div>
+                <div class="space-y-4 text-sasak-muted text-sm sm:text-base leading-relaxed pt-2">
+                    ${art.content.map(paragraph => `<p>${paragraph}</p>`).join('')}
+                </div>
+            `;
+            showModal('articleModal');
+        }
+
+        function openSupportModal() {
+            showModal('supportModal');
+        }
+
+        function showModal(id) {
+            const el = document.getElementById(id);
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        ['instrumentModal', 'lightboxModal', 'articleModal', 'supportModal'].forEach(modalId => {
+            document.getElementById(modalId).addEventListener('click', function(e) {
+                if (e.target === this) closeModal(modalId);
+            });
+        });
+
+        function filterGallery(category) {
+            document.querySelectorAll('.gallery-tab').forEach(btn => {
+                if (btn.dataset.filter === category) {
+                    btn.classList.add('bg-sasak-gold', 'text-sasak-dark');
+                    btn.classList.remove('text-sasak-muted');
+                } else {
+                    btn.classList.remove('bg-sasak-gold', 'text-sasak-dark');
+                    btn.classList.add('text-sasak-muted');
+                }
+            });
+
+            const videoSection = document.getElementById('videoSectionContainer');
+            const photoGrid = document.getElementById('photoGalleryGrid');
+
+            if (category === 'semua') {
+                videoSection.classList.remove('hidden');
+                photoGrid.classList.remove('hidden');
+            } else if (category === 'foto') {
+                videoSection.classList.add('hidden');
+                photoGrid.classList.remove('hidden');
+            } else if (category === 'video') {
+                videoSection.classList.remove('hidden');
+                photoGrid.classList.add('hidden');
+            }
+        }
+
+        function playEnsembleStep(step) {
+            const membrane = new Tone.MembraneSynth({
+                pitchDecay: 0.06,
+                octaves: 4,
+                envelope: { attack: 0.002, decay: 0.35, sustain: 0.01, release: 0.4 }
+            }).toDestination();
+
+            const metal = new Tone.MetalSynth({
+                frequency: 320,
+                envelope: { attack: 0.001, decay: 0.12, release: 0.05 },
+                harmonicity: 5.1,
+                modulationIndex: 24,
+                resonance: 3000,
+                octaves: 1.2
+            }).toDestination();
+            metal.volume.value = -14;
+
+            if (step === 0 || step === 4) {
+                membrane.triggerAttackRelease('C2', '8n');
+            } else if (step === 2 || step === 5 || step === 6) {
+                membrane.triggerAttackRelease('G2', '16n');
+            }
+            if (step % 2 === 1) {
+                metal.triggerAttackRelease('32n');
+            }
+        }
+
+        async function playInstrumentTone(type) {
+            await Tone.start();
+            if (type === 'gendang') {
+                const synth = new Tone.MembraneSynth().toDestination();
+                synth.triggerAttackRelease('C2', '8n');
+                setTimeout(() => synth.triggerAttackRelease('G2', '8n'), 220);
+                setTimeout(() => synth.triggerAttackRelease('C2', '4n'), 440);
+                showToast('Memainkan karakter suara Gendang Mama & Nina');
+            } else if (type === 'gong') {
+                const gong = new Tone.MembraneSynth({ pitchDecay: 0.15, octaves: 2, envelope: { decay: 1.5, release: 1.5 } }).toDestination();
+                gong.triggerAttackRelease('F1', '1n');
+                showToast('Memainkan gaung Gong Agung Sasak');
+            } else if (type === 'rincik') {
+                const metal = new Tone.MetalSynth().toDestination();
+                metal.volume.value = -10;
+                metal.triggerAttackRelease('16n');
+                setTimeout(() => metal.triggerAttackRelease('16n'), 140);
+                setTimeout(() => metal.triggerAttackRelease('16n'), 280);
+                showToast('Memainkan gemerincing Rincik / Ceng-ceng');
+            } else if (type === 'suling') {
+                const flute = new Tone.Synth({ oscillator: { type: 'sine' }, envelope: { attack: 0.15, decay: 0.3, sustain: 0.4, release: 0.6 } }).toDestination();
+                flute.triggerAttackRelease('D5', '8n');
+                setTimeout(() => flute.triggerAttackRelease('F5', '8n'), 260);
+                setTimeout(() => flute.triggerAttackRelease('A5', '4n'), 520);
+                showToast('Memainkan alunan Suling Bambu Sasak');
+            }
+        }
+
+        async function playRitmeDemo() {
+            await Tone.start();
+            showToast('Tabuhan pembuka Gendang Beleq dimainkan!');
+            [0, 1, 2, 3, 4, 5, 6, 7].forEach((s, i) => {
+                setTimeout(() => playEnsembleStep(s), i * 240);
+            });
+        }
+
+        document.getElementById('mobileMenuBtn').addEventListener('click', toggleMobileMenu);
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        function handleJoinCommunity(e) {
+            e.preventDefault();
+            closeModal('supportModal');
+            e.target.reset();
+            showToast('Terima kasih! Dukungan pelestarian budaya Sasak Anda telah tercatat.');
+        }
+
+        let toastTimeout = null;
+        function showToast(msg) {
+            const toast = document.getElementById('toastNotification');
+            document.getElementById('toastMessage').textContent = msg;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3400);
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            renderInstruments();
+            renderPhotoGallery();
+            renderVideoCards();
+            renderArticles();
+        });
+    </script>
+</body>
+</html>
